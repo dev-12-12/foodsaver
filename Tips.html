@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PantryPro - Tips & Tricks</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4ade80',
+                        secondary: '#22c55e',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0fdf4 0%, #f6f6f6 50%, #bbf7d0 100%);
+            min-height: 100vh;
+        }
+        .tip-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .tip-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px -10px rgba(34, 197, 94, 0.3);
+        }
+        .section-divider {
+            height: 3px;
+            background: linear-gradient(90deg, #4ade80, #22c55e, #16a34a);
+            border-radius: 2px;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #4ade80 0%, #22c55e 50%, #16a34a 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #4ade80, #22c55e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="bg-green-50">
+    <!-- Header -->
+    <header class="bg-green-500 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-leaf text-2xl"></i>
+                <h1 class="text-2xl font-bold">FoodSaver</h1>
+            </div>
+            <div class="flex items-center">
+                <button class="md:hidden text-xl mr-4">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="index.html" class="hover:text-green-200 transition">Dashboard</a>
+                    <a href="Pantry.html" class="hover:text-green-200 transition">Pantry</a>
+                    <a href="Recipe.html" class="hover:text-green-200 transition">Recipes</a>
+                    <a href="Shoppinglist.html" class="hover:text-green-200 transition">Shopping List</a>
+                    <a href="Tips.html" class="hover:text-green-200 transition">Tips and Insight</a>
+
+                </nav>
+            </div>
+        </div>
+    </header>
+    <!-- Hero Section -->
+    <section class="py-20 gradient-bg relative overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-5"></div>
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
+                    Pantry Management 
+                    <span class="bg-white text-transparent bg-clip-text">Tips & Tricks</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-green-100 max-w-3xl mx-auto leading-relaxed">
+                    Master the art of pantry organization with expert strategies to reduce food waste and maximize your ingredients
+                </p>
+                <div class="mt-8 flex justify-center space-x-4">
+                    <button class="bg-white text-primary font-bold py-3 px-8 rounded-full hover:shadow-xl transition duration-300 transform hover:scale-105">
+                        Explore Tips
+                    </button>
+                    <a class="bg-transparent border-2 border-white text-white font-bold py-3 px-8 
+                    rounded-full hover:bg-white hover:text-primary transition duration-300" href="https://youtu.be/aMtNR-2thcU">
+                    Watch Tutorial
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-green-50 to-transparent"></div>
+    </section>
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-16 -mt-10 relative z-20">
+        <!-- Storage Techniques Section -->
+        <section class="mb-20">
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full gradient-bg mb-4 shadow-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+                    </svg>
+                </div>
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Proper Food Storage Techniques</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Master the fundamentals of food preservation and organization</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="tip-card rounded-2xl p-8 border-l-0 border-t-4 border-t-primary">
+                    <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mb-6">
+                        <span class="text-2xl font-bold text-primary">1</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">First In, First Out (FIFO)</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Always place new items at the back of your pantry and move older items to the front. This ensures you use older items first, significantly reducing food waste.
+                    </p>
+                    <div class="flex items-center text-primary font-semibold group cursor-pointer">
+                        <span>Learn more</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2 transform group-hover:translate-x-1 transition duration-300" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                </div>
+                
+                <div class="tip-card rounded-2xl p-8 border-l-0 border-t-4 border-t-primary">
+                    <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mb-6">
+                        <span class="text-2xl font-bold text-primary">2</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Optimal Storage Conditions</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Store dry goods in a cool, dry place away from direct sunlight. Maintain proper humidity levels to prevent mold and spoilage while preserving freshness.
+                    </p>
+                    <div class="flex items-center text-primary font-semibold group cursor-pointer">
+                        <span>Learn more</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2 transform group-hover:translate-x-1 transition duration-300" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                </div>
+                
+                <div class="tip-card rounded-2xl p-8 border-l-0 border-t-4 border-t-primary">
+                    <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mb-6">
+                        <span class="text-2xl font-bold text-primary">3</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Container Organization</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Transfer items like grains, pasta, and snacks into clear, airtight containers. Label them with contents, purchase dates, and expiration dates for easy tracking.
+                    </p>
+                    <div class="flex items-center text-primary font-semibold group cursor-pointer">
+                        <span>Learn more</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2 transform group-hover:translate-x-1 transition duration-300" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Inventory Management Section -->
+        <section class="mb-20">
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full gradient-bg mb-4 shadow-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                    </svg>
+                </div>
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Smart Inventory Management</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Advanced strategies to optimize your pantry management workflow</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <div class="tip-card rounded-2xl p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-14 h-14 rounded-full bg-gradient-to-r from-primary to-secondary flex items-center justify-center mr-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800">Digital Pantry Tracking</h3>
+                    </div>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Leverage PantryPro's intelligent tracking system to digitally monitor your inventory. Scan barcodes or manually input items with detailed purchase and expiration dates.
+                    </p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center text-gray-600">
+                            <svg class="w-5 h-5 text-primary mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Smart expiration date reminders
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <svg class="w-5 h-5 text-primary mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Consumption pattern analytics
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <svg class="w-5 h-5 text-primary mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Automated shopping list generation
+                        </li>
+                    </ul>
+                    <button class="gradient-bg text-white px-6 py-3 rounded-full font-semibold hover:shadow-xl transition duration-300 transform hover:scale-105">
+                        Start Free Trial
+                    </button>
+                </div>
+                
+                <div class="tip-card rounded-2xl p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-14 h-14 rounded-full bg-gradient-to-r from-primary to-secondary flex items-center justify-center mr-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800">Weekly Inventory Optimization</h3>
+                    </div>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Dedicate just 15 minutes weekly to streamline your pantry management. This efficient routine transforms your food organization habits.
+                    </p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-center text-gray-600">
+                            <svg class="w-5 h-5 text-primary mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Proactive expiration monitoring
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <svg class="w-5 h-5 text-primary mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Intelligent meal planning integration
+                        </li>
+                        <li class="flex items-center text-gray-600">
+                            <svg class="w-5 h-5 text-primary mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                            </svg>
+                            Duplicate purchase prevention
+                        </li>
+                    </ul>
+                    <div class="bg-gradient-to-r from-green-50 to-emerald-50 p-4 rounded-xl border-l-4 border-primary">
+                        <p class="text-primary font-semibold">
+                            💡 Pro Tip: Use our "Pantry Check" template to make weekly inventory quick and efficient
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+<!-- Seasonal Shopping Guide -->
+        <section class="mb-16">
+            <div class="flex items-center mb-8">
+                <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center mr-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-800">Seasonal Shopping Guides</h2>
+            </div>
+            <div class="section-divider mb-10"></div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="bg-green-500 h-2"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Spring Pantry Refresh</h3>
+                        <ul class="list-disc pl-5 text-gray-600 space-y-2 mb-4">
+                            <li>Use up winter preserved items</li>
+                            <li>Stock up on fresh herbs</li>
+                            <li>Add light grains like quinoa</li>
+                            <li>Incorporate seasonal vegetables</li>
+                        </ul>
+                        <button class="text-primary font-medium text-sm">View Full Guide</button>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="bg-yellow-500 h-2"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Summer Essentials</h3>
+                        <ul class="list-disc pl-5 text-gray-600 space-y-2 mb-4">
+                            <li>Focus on hydration items</li>
+                            <li>Stock up on frozen fruits</li>
+                            <li>Add cooling spices like mint</li>
+                            <li>Purchase lightweight proteins</li>
+                        </ul>
+                        <button class="text-primary font-medium text-sm">View Full Guide</button>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="bg-orange-500 h-2"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Fall Harvest Prep</h3>
+                        <ul class="list-disc pl-5 text-gray-600 space-y-2 mb-4">
+                            <li>Preserve summer produce</li>
+                            <li>Stock warming spices</li>
+                            <li>Add hearty grains and legumes</li>
+                            <li>Prepare for holiday baking</li>
+                        </ul>
+                        <button class="text-primary font-medium text-sm">View Full Guide</button>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="bg-blue-500 h-2"></div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">Winter Staples</h3>
+                        <ul class="list-disc pl-5 text-gray-600 space-y-2 mb-4">
+                            <li>Focus on comfort foods</li>
+                            <li>Stock shelf-stable proteins</li>
+                            <li>Add immune-boosting ingredients</li>
+                            <li>Plan for holiday entertaining</li>
+                        </ul>
+                        <button class="text-primary font-medium text-sm">View Full Guide</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Creative Leftover Use -->
+        <section class="mb-16">
+            <div class="flex items-center mb-8">
+                <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center mr-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                    </svg>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-800">Creative Ways to Use Leftovers</h2>
+            </div>
+            <div class="section-divider mb-10"></div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="tip-card bg-white rounded-xl shadow-md p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center mr-3">
+                            <span class="text-green-600 font-bold">1</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800">Vegetable Scrap Stock</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">
+                        Save vegetable peels, ends, and scraps in a freezer bag. When you have enough, simmer them in water for 1-2 hours to create flavorful homemade stock.
+                    </p>
+                    <div class="flex items-center text-primary font-medium">
+                        <span>View recipe</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-1" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                </div>
+                
+                <div class="tip-card bg-white rounded-xl shadow-md p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center mr-3">
+                            <span class="text-green-600 font-bold">2</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800">Stale Bread Transformation</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">
+                        Turn stale bread into croutons, breadcrumbs, or bread pudding. Cube and toast with herbs for croutons, or process in a food processor for fresh breadcrumbs.
+                    </p>
+                    <div class="flex items-center text-primary font-medium">
+                        <span>View recipe</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-1" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                </div>
+                
+                <div class="tip-card bg-white rounded-xl shadow-md p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center mr-3">
+                            <span class="text-green-600 font-bold">3</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800">Overripe Fruit Solutions</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">
+                        Blend overripe bananas into smoothies, bake them into banana bread, or freeze for future use in baking. Berries can be made into jams or frozen for later.
+                    </p>
+                    <div class="flex items-center text-primary font-medium">
+                        <span>View recipe</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-1" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L12.586 11H5a1 1 0 110-2h7.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+</main>
+    <footer class="bg-gray-50 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-500 tracking-wider uppercase">Solutions</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="Recipe.html" class="text-base text-gray-600 hover:text-green-500">Recipe Finder</a></li>
+                        <li><a href="Pantry.html" class="text-base text-gray-600 hover:text-green-500">Expiration Tracker</a></li>
+                        <li><a href="Recipe.html" class="text-base text-gray-600 hover:text-green-500">Meal Planner</a></li>
+                        <li><a href="Shoppinglist.html" class="text-base text-gray-600 hover:text-green-500">Shopping List</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-500 tracking-wider uppercase">Support</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="#" class="text-base text-gray-600 hover:text-green-500">Help Center</a></li>
+                        <li><a href="#" class="text-base text-gray-600 hover:text-green-500">FAQs</a></li>
+                        <li><a href="#" class="text-base text-gray-600 hover:text-green-500">Contact Us</a></li>
+                        <li><a href="#" class="text-base text-gray-600 hover:text-green-500">Feedback</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-500 tracking-wider uppercase">Company</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="Dashboard1.html" class="text-base text-gray-600 hover:text-green-500">About</a></li>
+                        <li><a href="#" class="text-base text-gray-600 hover:text-green-500">Blog</a></li>
+                        <li><a href="#" class="text-base text-gray-600 hover:text-green-500">Careers</a></li>
+                        <li><a href="#" class="text-base text-gray-600 hover:text-green-500">Press</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-500 tracking-wider uppercase">Legal</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="#" class="text-base text-gray-600 hover:text-green-500">Privacy</a></li>
+                        <li><a href="#" class="text-base text-gray-600 hover:text-green-500">Terms</a></li>
+                        <li><a href="#" class="text-base text-gray-600 hover:text-green-500">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-gray-200 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <div class="flex space-x-6">
+                    <a href="https://www.facebook.com/" class="text-gray-400 hover:text-green-500">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.instagram.com/" class="text-gray-400 hover:text-green-500">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.x.com/" class="text-gray-400 hover:text-green-500">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://www.pinterest.com/" class="text-gray-400 hover:text-green-500">
+                        <i class="fab fa-pinterest"></i>
+                    </a>
+                </div>
+                <p class="mt-4 md:mt-0 text-base text-gray-500">
+                    &copy; 2023 FreshSave. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

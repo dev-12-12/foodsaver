@@ -1,0 +1,711 @@
+<!--Things to remember-->
+<!--1# Pantry search is not working-->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Pantry | FoodSaver</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        .expiring-soon {
+            animation: pulse 2s infinite;
+        }
+        .expired {
+            position: relative;
+        }
+        .expired::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(239, 68, 68, 0.1),
+                rgba(239, 68, 68, 0.1) 10px,
+                rgba(239, 68, 68, 0.2) 10px,
+                rgba(239, 68, 68, 0.2) 20px
+            );
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(234, 179, 8, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0); }
+        }
+        .category-icon {
+            transition: all 0.3s ease;
+        }
+        .category-icon:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-green-600 text-white shadow-lg" style="font-family: 'Poppins', sans-serif">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-leaf text-2xl"></i>
+                <h1 class="text-2xl font-bold">FoodSaver</h1>
+            </div>
+            <div class="flex items-center">
+                <button class="md:hidden text-xl mr-4">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="index.html" class="hover:text-green-200 transition">Dashboard</a>
+                    <a href="Pantry.html" class="hover:text-green-200 transition">Pantry</a>
+                    <a href="Recipe.html" class="hover:text-green-200 transition">Recipes</a>
+                    <a href="Shoppinglist.html" class="hover:text-green-200 transition">Shopping List</a>
+                    <a href="Tips.html" class="hover:text-green-200 transition">Tips and Insight</a>
+
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="flex flex-col md:flex-row gap-8">
+            <!-- Sidebar -->
+            <aside class="md:w-1/4 bg-white p-6 rounded-xl shadow-md">
+                <h2 class="text-xl font-bold mb-6 text-green-700">Pantry Management</h2>
+                
+                <div class="mb-8">
+                    <h3 class="font-semibold mb-3 text-gray-700">Quick Actions</h3>
+                    <button id="addItemBtn" class="w-full bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-lg transition flex items-center justify-center">
+                        <i class="fas fa-plus mr-2"></i> Add Item
+                    </button>
+                </div>
+                
+                <div class="mb-8">
+                    <h3 class="font-semibold mb-3 text-gray-700">Categories</h3>
+                    <div class="grid grid-cols-3 gap-3">
+                        <button class="category-filter category-icon bg-orange-100 text-orange-600 p-3 rounded-lg" data-category="fruits">
+                            <i class="fas fa-apple-alt text-2xl mb-1"></i>
+                            <span class="text-xs block">Fruits</span>
+                        </button>
+                        <button class="category-filter category-icon bg-blue-100 text-blue-600 p-3 rounded-lg" data-category="vegetables">
+                            <i class="fas fa-carrot text-2xl mb-1"></i>
+                            <span class="text-xs block">Vegetables</span>
+                        </button>
+                        <button class="category-filter category-icon bg-yellow-100 text-yellow-600 p-3 rounded-lg" data-category="dairy">
+                            <i class="fas fa-cheese text-2xl mb-1"></i>
+                            <span class="text-xs block">Dairy</span>
+                        </button>
+                        <button class="category-filter category-icon bg-red-100 text-red-600 p-3 rounded-lg" data-category="meat">
+                            <i class="fas fa-drumstick-bite text-2xl mb-1"></i>
+                            <span class="text-xs block">Meat</span>
+                        </button>
+                        <button class="category-filter category-icon bg-purple-100 text-purple-600 p-3 rounded-lg" data-category="grains">
+                            <i class="fas fa-bread-slice text-2xl mb-1"></i>
+                            <span class="text-xs block">Grains</span>
+                        </button>
+                        <button class="category-filter category-icon bg-green-100 text-green-600 p-3 rounded-lg" data-category="other">
+                            <i class="fas fa-ellipsis-h text-2xl mb-1"></i>
+                            <span class="text-xs block">Other</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-3 text-gray-700">Quick Stats</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm">Total Items:</span>
+                            <span class="font-bold" id="totalItems">24</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm">Expiring Soon:</span>
+                            <span class="font-bold text-yellow-600" id="expiringSoon">5</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm">Expired:</span>
+                            <span class="font-bold text-red-600" id="expiredItems">2</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <button id="resetFiltersBtn" class="w-full bg-gray-200 hover:bg-gray-300 text-gray-800 py-2 px-4 rounded-lg transition flex items-center justify-center">
+                            <i class="fas fa-sync-alt mr-2"></i> Reset Filters
+                        </button>
+                    </div>
+                </div>
+            </aside>
+            
+            <!-- Main Pantry Content -->
+            <div class="md:w-3/4">
+                <div class="bg-white p-6 rounded-xl shadow-md mb-6">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800">My Pantry</h2>
+                        <div class="mt-3 md:mt-0 relative">
+                            <input type="text" placeholder="Search pantry..." class="pl-10 pr-4 py-2 border rounded-lg w-full md:w-64 
+                            focus:outline-none focus:ring-2 focus:ring-green-500">
+                            <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex space-x-4 overflow-x-auto pb-2">
+                            <button class="filter-btn px-4 py-1 rounded-full bg-green-600 text-white text-sm whitespace-nowrap" data-filter="all">
+                                All Items
+                            </button>
+                            <button class="filter-btn px-4 py-1 rounded-full bg-gray-100 text-gray-700 text-sm whitespace-nowrap" data-filter="expiring">
+                                Expiring Soon
+                            </button>
+                            <button class="filter-btn px-4 py-1 rounded-full bg-gray-100 text-gray-700 text-sm whitespace-nowrap" data-filter="expired">
+                                Expired
+                            </button>
+                            <button class="filter-btn px-4 py-1 rounded-full bg-gray-100 text-gray-700 text-sm whitespace-nowrap" data-filter="low">
+                                Low Quantity
+                            </button>
+                        </div>
+                        <button id="removeExpiredBtn" class="px-4 py-1 rounded-full bg-red-100 text-red-600 text-sm whitespace-nowrap hover:bg-red-200 transition flex items-center">
+                            <i class="fas fa-trash-alt mr-1 text-xs"></i> Remove Expired
+                        </button>
+                    </div>
+                    
+                    <!-- Pantry Items Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="pantryItems">
+                        <!-- Item cards will be dynamically inserted here -->
+                    </div>
+                </div>
+                
+                <!-- Expiration Timeline -->
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h2 class="text-xl font-bold mb-4 text-gray-800">Expiration Timeline</h2>
+                    <div class="relative h-64 overflow-hidden">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full">
+                                <div class="h-2 bg-gray-200 rounded-full">
+                                    <div class="h-2 bg-gradient-to-r from-green-500 via-yellow-500 to-red-500 rounded-full"></div>
+                                </div>
+                                <div class="flex justify-between mt-2 text-xs text-gray-500">
+                                    <span>Fresh</span>
+                                    <span>Expiring Soon</span>
+                                    <span>Expired</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full relative h-16">
+                                <!-- Timeline items will be dynamically inserted here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Add Item Modal -->
+    <div id="addItemModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl p-6 w-full max-w-md">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-gray-800">Add New Item</h3>
+                <button id="closeModalBtn" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form id="addItemForm" class="space-y-4">
+                <div>
+                    <label for="itemName" class="block text-sm font-medium text-gray-700 mb-1">Item Name</label>
+                    <input type="text" id="itemName" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500" required>
+                </div>
+                
+                <div>
+                    <label for="itemCategory" class="block text-sm font-medium text-gray-700 mb-1">Category</label>
+                    <select id="itemCategory" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                        <option value="fruits">Fruits</option>
+                        <option value="vegetables">Vegetables</option>
+                        <option value="dairy">Dairy</option>
+                        <option value="meat">Meat</option>
+                        <option value="grains">Grains</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label for="itemQuantity" class="block text-sm font-medium text-gray-700 mb-1">Quantity</label>
+                        <input type="number" id="itemQuantity" min="1" value="1" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                    </div>
+                    <div>
+                        <label for="itemUnit" class="block text-sm font-medium text-gray-700 mb-1">Unit</label>
+                        <select id="itemUnit" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            <option value="pcs">pcs</option>
+                            <option value="kg">kg</option>
+                            <option value="g">g</option>
+                            <option value="l">l</option>
+                            <option value="ml">ml</option>
+                            <option value="oz">oz</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div>
+                    <label for="itemExpiry" class="block text-sm font-medium text-gray-700 mb-1">Expiry Date</label>
+                    <input type="date" id="itemExpiry" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                </div>
+                
+                <div class="flex justify-end space-x-3 pt-4">
+                    <button type="button" id="cancelAddBtn" class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-100 transition">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">Add Item</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Load pantry data from localStorage or use sample data
+        let pantryItems = JSON.parse(localStorage.getItem('pantryItems')) || [
+            { id: 1, name: "Apples", category: "fruits", quantity: 5, unit: "pcs", expiry: "2023-12-15", status: "fresh" },
+            { id: 2, name: "Milk", category: "dairy", quantity: 2, unit: "l", expiry: "2023-12-05", status: "expiring" },
+            { id: 3, name: "Chicken Breast", category: "meat", quantity: 3, unit: "pcs", expiry: "2023-11-28", status: "expired" },
+            { id: 4, name: "Carrots", category: "vegetables", quantity: 0.5, unit: "kg", expiry: "2023-12-20", status: "fresh" },
+            { id: 5, name: "Bread", category: "grains", quantity: 1, unit: "pcs", expiry: "2023-12-03", status: "expiring" },
+            { id: 6, name: "Eggs", category: "dairy", quantity: 6, unit: "pcs", expiry: "2023-12-10", status: "fresh" },
+            { id: 7, name: "Tomatoes", category: "vegetables", quantity: 8, unit: "pcs", expiry: "2023-12-01", status: "expiring" },
+            { id: 8, name: "Rice", category: "grains", quantity: 2, unit: "kg", expiry: "2024-06-15", status: "fresh" },
+            { id: 9, name: "Yogurt", category: "dairy", quantity: 1, unit: "pcs", expiry: "2023-11-30", status: "expiring" },
+            { id: 10, name: "Potatoes", category: "vegetables", quantity: 3, unit: "kg", expiry: "2023-12-25", status: "fresh" },
+            { id: 11, name: "Cheese", category: "dairy", quantity: 0.2, unit: "kg", expiry: "2023-11-29", status: "expired" },
+            { id: 12, name: "Bananas", category: "fruits", quantity: 4, unit: "pcs", expiry: "2023-12-02", status: "expiring" }
+        ];
+
+        // DOM elements
+        const pantryItemsContainer = document.getElementById('pantryItems');
+        const addItemBtn = document.getElementById('addItemBtn');
+        const addItemModal = document.getElementById('addItemModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const cancelAddBtn = document.getElementById('cancelAddBtn');
+        const addItemForm = document.getElementById('addItemForm');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const categoryFilters = document.querySelectorAll('.category-filter');
+        const totalItemsEl = document.getElementById('totalItems');
+        const expiringSoonEl = document.getElementById('expiringSoon');
+        const expiredItemsEl = document.getElementById('expiredItems');
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPantryItems(pantryItems);
+            updateStats();
+            setupEventListeners();
+        });
+
+        // Render pantry items
+        function renderPantryItems(items) {
+            pantryItemsContainer.innerHTML = '';
+            
+            if (items.length === 0) {
+                pantryItemsContainer.innerHTML = `
+                    <div class="col-span-full text-center py-10">
+                        <i class="fas fa-box-open text-4xl text-gray-300 mb-3"></i>
+                        <p class="text-gray-500">No items found in your pantry</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            items.forEach(item => {
+                const itemCard = createItemCard(item);
+                pantryItemsContainer.appendChild(itemCard);
+            });
+        }
+
+        // Create an item card element
+        function createItemCard(item) {
+            const today = new Date();
+            const expiryDate = new Date(item.expiry);
+            const timeDiff = expiryDate.getTime() - today.getTime();
+            const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
+            
+            let statusClass = '';
+            let statusText = '';
+            let daysText = '';
+            
+            if (daysDiff <= 0) {
+                statusClass = 'expired';
+                statusText = 'Expired';
+                daysText = `${Math.abs(daysDiff)} days ago`;
+            } else if (daysDiff <= 3) {
+                statusClass = 'expiring-soon bg-yellow-50 border-l-4 border-yellow-500';
+                statusText = 'Expiring soon';
+                daysText = `in ${daysDiff} days`;
+            } else {
+                statusClass = 'bg-green-50 border-l-4 border-green-500';
+                statusText = 'Fresh';
+                daysText = `in ${daysDiff} days`;
+            }
+            
+            // Get category icon
+            let categoryIcon = '';
+            switch(item.category) {
+                case 'fruits':
+                    categoryIcon = 'fa-apple-alt';
+                    break;
+                case 'vegetables':
+                    categoryIcon = 'fa-carrot';
+                    break;
+                case 'dairy':
+                    categoryIcon = 'fa-cheese';
+                    break;
+                case 'meat':
+                    categoryIcon = 'fa-drumstick-bite';
+                    break;
+                case 'grains':
+                    categoryIcon = 'fa-bread-slice';
+                    break;
+                default:
+                    categoryIcon = 'fa-utensils';
+            }
+            
+            // Check if quantity is low
+            const isLowQuantity = item.quantity < (item.unit === 'pcs' ? 3 : 1);
+            
+            const card = document.createElement('div');
+            card.className = `${statusClass} p-4 rounded-lg shadow-sm hover:shadow-md transition cursor-pointer relative`;
+            card.dataset.id = item.id;
+            card.dataset.category = item.category;
+            card.dataset.status = daysDiff <= 0 ? 'expired' : (daysDiff <= 3 ? 'expiring' : 'fresh');
+            card.dataset.quantity = isLowQuantity ? 'low' : 'normal';
+            
+            card.innerHTML = `
+                <div class="flex justify-between items-start mb-2">
+                    <div>
+                        <h3 class="font-semibold text-gray-800">${item.name}</h3>
+                        <p class="text-sm text-gray-500">${item.quantity} ${item.unit}</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-full flex items-center justify-center ${getCategoryBgClass(item.category)}">
+                        <i class="fas ${categoryIcon} ${getCategoryTextClass(item.category)}"></i>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center mt-4 pt-3 border-t border-gray-100">
+                    <div>
+                        <span class="text-xs font-medium ${daysDiff <= 0 ? 'text-red-500' : (daysDiff <= 3 ? 'text-yellow-600' : 'text-green-600')}">${statusText}</span>
+                        <p class="text-xs text-gray-500">${daysText}</p>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button class="item-edit-btn p-2 text-gray-400 hover:text-green-600 rounded-full hover:bg-green-50 transition">
+                            <i class="fas fa-pencil-alt text-sm"></i>
+                        </button>
+                        <button class="item-delete-btn p-2 text-gray-400 hover:text-red-600 rounded-full hover:bg-red-50 transition">
+                            <i class="fas fa-trash-alt text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+                ${isLowQuantity ? '<div class="absolute top-2 right-2 bg-red-500 text-white text-xs px-2 py-1 rounded-full">Low</div>' : ''}
+            `;
+            
+            return card;
+        }
+
+        // Get category background class
+        function getCategoryBgClass(category) {
+            switch(category) {
+                case 'fruits': return 'bg-orange-100';
+                case 'vegetables': return 'bg-blue-100';
+                case 'dairy': return 'bg-yellow-100';
+                case 'meat': return 'bg-red-100';
+                case 'grains': return 'bg-purple-100';
+                default: return 'bg-green-100';
+            }
+        }
+
+        // Get category text class
+        function getCategoryTextClass(category) {
+            switch(category) {
+                case 'fruits': return 'text-orange-500';
+                case 'vegetables': return 'text-blue-500';
+                case 'dairy': return 'text-yellow-500';
+                case 'meat': return 'text-red-500';
+                case 'grains': return 'text-purple-500';
+                default: return 'text-green-500';
+            }
+        }
+
+        // Save pantry data to localStorage
+        function savePantryData() {
+            localStorage.setItem('pantryItems', JSON.stringify(pantryItems));
+            updateStats();
+        }
+
+        // Update statistics
+        function updateStats() {
+            const totalItems = pantryItems.length;
+            const expiringSoon = pantryItems.filter(item => {
+                const expiryDate = new Date(item.expiry);
+                const today = new Date();
+                const timeDiff = expiryDate.getTime() - today.getTime();
+                const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
+                return daysDiff > 0 && daysDiff <= 3;
+            }).length;
+            const expiredItems = pantryItems.filter(item => {
+                const expiryDate = new Date(item.expiry);
+                const today = new Date();
+                return expiryDate < today;
+            }).length;
+            
+            totalItemsEl.textContent = totalItems;
+            expiringSoonEl.textContent = expiringSoon;
+            expiredItemsEl.textContent = expiredItems;
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Handle item edit/delete
+            document.addEventListener('click', (e) => {
+                if (e.target.closest('.item-edit-btn')) {
+                    const card = e.target.closest('[data-id]');
+                    const itemId = parseInt(card.dataset.id);
+                    editItem(itemId);
+                }
+                
+                if (e.target.closest('.item-delete-btn')) {
+                    const card = e.target.closest('[data-id]');
+                    const itemId = parseInt(card.dataset.id);
+                    deleteItem(itemId);
+                }
+            });
+            // Add item modal
+            addItemBtn.addEventListener('click', () => {
+                addItemModal.classList.remove('hidden');
+            });
+            
+            closeModalBtn.addEventListener('click', () => {
+                addItemModal.classList.add('hidden');
+            });
+            
+            cancelAddBtn.addEventListener('click', () => {
+                addItemModal.classList.add('hidden');
+            });
+            
+            // Filter buttons
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('bg-green-600', 'text-white'));
+                    filterBtns.forEach(b => b.classList.add('bg-gray-100', 'text-gray-700'));
+                    
+                    btn.classList.remove('bg-gray-100', 'text-gray-700');
+                    btn.classList.add('bg-green-600', 'text-white');
+                    
+                    const filter = btn.dataset.filter;
+                    filterItems(filter);
+                });
+            });
+            
+            // Category filters
+            categoryFilters.forEach(filter => {
+                filter.addEventListener('click', () => {
+                    const category = filter.dataset.category;
+                    filterItems('all', category);
+                    
+                    // Update active state
+                    categoryFilters.forEach(f => f.classList.remove('ring-2', 'ring-offset-2', 'ring-green-500'));
+                    filter.classList.add('ring-2', 'ring-offset-2', 'ring-green-500');
+                });
+            });
+            
+            // Remove expired items
+            document.getElementById('removeExpiredBtn').addEventListener('click', () => {
+                if (confirm('Are you sure you want to remove all expired items?')) {
+                    pantryItems = pantryItems.filter(item => {
+                        const expiryDate = new Date(item.expiry);
+                        const today = new Date();
+                        return expiryDate >= today;
+                    });
+                    savePantryData();
+                    renderPantryItems(pantryItems);
+                    showToast('Expired items removed successfully!', 'success');
+                }
+            });
+
+            // Reset filters
+            document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-green-600', 'text-white');
+                    b.classList.add('bg-gray-100', 'text-gray-700');
+                });
+                filterBtns[0].classList.remove('bg-gray-100', 'text-gray-700');
+                filterBtns[0].classList.add('bg-green-600', 'text-white');
+                
+                categoryFilters.forEach(f => f.classList.remove('ring-2', 'ring-offset-2', 'ring-green-500'));
+                renderPantryItems(pantryItems);
+            });
+
+            // Add item form submission
+            addItemForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById('itemName').value;
+                const category = document.getElementById('itemCategory').value;
+                const quantity = parseFloat(document.getElementById('itemQuantity').value);
+                const unit = document.getElementById('itemUnit').value;
+                const expiry = document.getElementById('itemExpiry').value;
+                
+                // Create new item
+                const newItem = {
+                    id: pantryItems.length + 1,
+                    name,
+                    category,
+                    quantity,
+                    unit,
+                    expiry,
+                    status: "fresh"
+                };
+                
+                pantryItems.push(newItem);
+                savePantryData();
+                renderPantryItems(pantryItems);
+                addItemModal.classList.add('hidden');
+                addItemForm.reset();
+                
+                // Show success message
+                showToast('Item added successfully!', 'success');
+            });
+        }
+
+        // Filter items based on selected filter
+        function filterItems(filter, category = null) {
+            let filteredItems = [...pantryItems];
+            
+            if (category) {
+                filteredItems = filteredItems.filter(item => item.category === category);
+            }
+            
+            switch(filter) {
+                case 'expiring':
+                    filteredItems = filteredItems.filter(item => {
+                        const expiryDate = new Date(item.expiry);
+                        const today = new Date();
+                        const timeDiff = expiryDate.getTime() - today.getTime();
+                        const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
+                        return daysDiff > 0 && daysDiff <= 3;
+                    });
+                    break;
+                case 'expired':
+                    filteredItems = filteredItems.filter(item => {
+                        const expiryDate = new Date(item.expiry);
+                        const today = new Date();
+                        return expiryDate < today;
+                    });
+                    break;
+                case 'low':
+                    filteredItems = filteredItems.filter(item => item.quantity < (item.unit === 'pcs' ? 3 : 1));
+                    break;
+                case 'all':
+                default:
+                    // No additional filtering needed
+                    break;
+            }
+            
+            renderPantryItems(filteredItems);
+        }
+
+        // Edit an existing item
+        function editItem(itemId) {
+            const item = pantryItems.find(i => i.id === itemId);
+            if (!item) return;
+            
+            // Fill the form with item data
+            document.getElementById('itemName').value = item.name;
+            document.getElementById('itemCategory').value = item.category;
+            document.getElementById('itemQuantity').value = item.quantity;
+            document.getElementById('itemUnit').value = item.unit;
+            document.getElementById('itemExpiry').value = item.expiry;
+            
+            // Show modal with update button
+            const modal = document.getElementById('addItemModal');
+            const form = document.getElementById('addItemForm');
+            const submitBtn = form.querySelector('button[type="submit"]');
+            
+            submitBtn.textContent = 'Update Item';
+            modal.classList.remove('hidden');
+            
+     
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                
+               
+                item.name = document.getElementById('itemName').value;
+                item.category = document.getElementById('itemCategory').value;
+                item.quantity = parseFloat(document.getElementById('itemQuantity').value);
+                item.unit = document.getElementById('itemUnit').value;
+                item.expiry = document.getElementById('itemExpiry').value;
+                
+           
+                const today = new Date();
+                const expiryDate = new Date(item.expiry);
+                const timeDiff = expiryDate.getTime() - today.getTime();
+                const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
+                item.status = daysDiff <= 0 ? 'expired' : (daysDiff <= 3 ? 'expiring' : 'fresh');
+                
+                savePantryData();
+                renderPantryItems(pantryItems);
+                modal.classList.add('hidden');
+                form.reset();
+                showToast('Item updated successfully!', 'success');
+        
+            };
+            
+            form.addEventListener('submit', handleSubmit);
+        }
+
+        // Delete an item
+        function deleteItem(itemId) {
+            if (confirm('Are you sure you want to delete this item?')) {
+                pantryItems = pantryItems.filter(item => item.id !== itemId);
+                savePantryData();
+                renderPantryItems(pantryItems);
+                showToast('Item deleted successfully!', 'success');
+            }
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `fixed bottom-4 right-4 px-6 py-3 rounded-lg shadow-lg text-white ${
+                type === 'success' ? 'bg-green-500' : 'bg-red-500'
+            } animate-fade-in-up`;
+            toast.textContent = message;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.add('animate-fade-out');
+                setTimeout(() => {
+                    toast.remove();
+                }, 500);
+            }, 3000);
+        }
+
+        // Add animation styles dynamically
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeInUp {
+                from { opacity: 0; transform: translateY(20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            @keyframes fadeOut {
+                from { opacity: 1; }
+                to { opacity: 0; }
+            }
+            .animate-fade-in-up {
+                animation: fadeInUp 0.5s ease-out forwards;
+            }
+            .animate-fade-out {
+                animation: fadeOut 0.5s ease-out forwards;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping List - Pantry Manager</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #10b981;
+            --light-green: #d1fae5;
+            --dark-green: #059669;
+            --lightest-green: #f0fdf4;
+        }
+        body {
+            background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(16, 185, 129, 0.2);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(16, 185, 129, 0.3);
+        }
+        .check-btn {
+            transition: all 0.3s ease;
+        }
+        .check-btn:hover {
+            transform: scale(1.1);
+        }
+        .item-enter {
+            animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .completed-item {
+            background-color: #f1fdf6;
+        }
+        .stats-card {
+            transition: all 0.3s ease;
+        }
+        .stats-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Navigation -->
+     <header class="bg-green-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-leaf text-2xl"></i>
+                <h1 class="text-2xl font-bold">FoodSaver</h1>
+            </div>
+            <div class="flex items-center">
+                <button class="md:hidden text-xl mr-4">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="index.html" class="hover:text-green-200 transition">Dashboard</a>
+                    <a href="Pantry.html" class="hover:text-green-200 transition">Pantry</a>
+                    <a href="Recipe.html" class="hover:text-green-200 transition">Recipes</a>
+                    <a href="Shoppinglist.html" class="hover:text-green-200 transition">Shopping List</a>
+                    <a href="Tips.html" class="hover:text-green-200 transition">Tips and Insight</a>
+
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="max-w-4xl mx-auto px-4 py-8">
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">Shopping List</h1>
+            <p class="text-gray-600">Manage items you need to purchase for your pantry</p>
+        </div>
+        <!-- Add Item Form -->
+        <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 mb-8">
+            <form id="addItemForm" class="flex gap-4 items-center">
+                <div class="flex-1 relative">
+                    <input 
+                        type="text" 
+                        id="itemInput" 
+                        placeholder="What do you need to buy?" 
+                        class="w-full px-5 py-4 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-300 focus:border-green-400 text-gray-700 placeholder-gray-400 transition-all shadow-sm"
+                        required
+                        autocomplete="off"
+                    >
+                    <div class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+                        <i data-feather="edit-3" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <button 
+                    type="submit" 
+                    class="btn-primary px-7 py-4 rounded-xl font-medium flex items-center gap-2 shadow-lg hover:shadow-xl"
+                >
+                    <i data-feather="plus" class="w-5 h-5"></i>
+                    <span class="hidden sm:inline">Add Item</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Shopping List -->
+        <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden mb-8">
+            <div class="border-b border-gray-100 px-6 py-4">
+                <h2 class="text-xl font-semibold text-gray-800">Your Shopping List</h2>
+            </div>
+            <div class="divide-y divide-gray-100" id="listContainer">
+                <!-- Empty state -->
+                <div id="emptyState" class="p-12 text-center text-gray-400">
+                    <i data-feather="shopping-bag" class="w-20 h-20 mx-auto mb-4 text-gray-200"></i>
+                    <h3 class="text-xl font-medium text-gray-500 mb-2">Your shopping list is empty</h3>
+                    <p class="text-gray-400">Add items above to get started</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="stats-card bg-white p-6 rounded-2xl shadow-md border border-gray-100 text-center">
+                <div class="text-gray-500 text-sm mb-2">Total Items</div>
+                <div class="text-3xl font-bold text-green-600" id="totalItems">0</div>
+            </div>
+            <div class="stats-card bg-white p-6 rounded-2xl shadow-md border border-gray-100 text-center">
+                <div class="text-gray-500 text-sm mb-2">Items Left</div>
+                <div class="text-3xl font-bold text-blue-600" id="remainingItems">0</div>
+            </div>
+            <div class="stats-card bg-white p-6 rounded-2xl shadow-md border border-gray-100 text-center">
+                <div class="text-gray-500 text-sm mb-2">Completed</div>
+                <div class="text-3xl font-bold text-purple-600" id="completedItems">0</div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap gap-4 justify-center">
+            <button id="clearCompletedBtn" class="px-6 py-3 bg-gray-100 text-gray-700 rounded-xl font-medium hover:bg-gray-200 transition-colors shadow-sm">
+                Clear 
+            </button>
+            <button id="markAllBtn" class="px-6 py-3 bg-blue-100 text-blue-700 rounded-xl font-medium hover:bg-blue-200 transition-colors shadow-sm">
+                Mark All Complete
+            </button>
+            <button id="exportBtn" class="px-6 py-3 bg-purple-100 text-purple-700 rounded-xl font-medium hover:bg-purple-200 transition-colors shadow-sm">
+                Export List
+            </button>
+        </div>
+    </div>
+
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+    feather.replace();
+
+    let shoppingList = JSON.parse(localStorage.getItem('shoppingList')) || [];
+
+    const addItemForm = document.getElementById('addItemForm');
+    const itemInput = document.getElementById('itemInput');
+    const listContainer = document.getElementById('listContainer');
+    const emptyState = document.getElementById('emptyState');
+    const totalItemsEl = document.getElementById('totalItems');
+    const remainingItemsEl = document.getElementById('remainingItems');
+    const completedItemsEl = document.getElementById('completedItems');
+    const clearCompletedBtn = document.getElementById('clearCompletedBtn');
+    const markAllBtn = document.getElementById('markAllBtn');
+    const exportBtn = document.getElementById('exportBtn');
+
+    function save() {
+        localStorage.setItem('shoppingList', JSON.stringify(shoppingList));
+    }
+
+    function updateStats() {
+        const total = shoppingList.length;
+        const remaining = shoppingList.filter(i => !i.completed).length;
+        const completed = shoppingList.filter(i => i.completed).length;
+
+        totalItemsEl.textContent = total;
+        remainingItemsEl.textContent = remaining;
+        completedItemsEl.textContent = completed;
+    }
+
+    function renderList() {
+        // Remove previously rendered items
+        listContainer.querySelectorAll('[data-item]').forEach(el => el.remove());
+
+        if (shoppingList.length === 0) {
+            emptyState.style.display = 'block';
+        } else {
+            emptyState.style.display = 'none';
+            shoppingList.forEach((item, index) => {
+                const listItem = document.createElement('div');
+                listItem.setAttribute('data-item', 'true');
+                listItem.className = `flex items-center justify-between p-5 hover:bg-gray-50 item-enter ${item.completed ? 'completed-item' : ''}`;
+                listItem.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <button class="check-btn w-7 h-7 border-2 ${item.completed ? 'border-green-500 bg-green-500' : 'border-gray-300'} rounded-full flex items-center justify-center hover:border-green-500 transition-colors" data-index="${index}" data-action="toggle">
+                            ${item.completed ? '<i data-feather="check" class="w-4 h-4 text-white"></i>' : ''}
+                        </button>
+                        <span class="${item.completed ? 'line-through text-gray-500' : 'text-gray-800 font-medium'}">${escapeHtml(item.name)}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button class="text-gray-400 hover:text-blue-500 transition-colors p-2 rounded-full hover:bg-blue-50" data-index="${index}" data-action="edit">
+                            <i data-feather="edit-2" class="w-4 h-4"></i>
+                        </button>
+                        <button class="text-gray-400 hover:text-red-500 transition-colors p-2 rounded-full hover:bg-red-50" data-index="${index}" data-action="remove">
+                            <i data-feather="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `;
+                // Append items *before* emptyState, so they appear in the correct place
+                listContainer.insertBefore(listItem, emptyState);
+            });
+        }
+        feather.replace();
+        updateStats();
+    }
+
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    }
+
+    listContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const idx = Number(btn.dataset.index);
+
+        if (action === 'toggle') {
+            shoppingList[idx].completed = !shoppingList[idx].completed;
+        } else if (action === 'edit') {
+            const newName = prompt('Edit item:', shoppingList[idx].name);
+            if (newName && newName.trim() !== '') shoppingList[idx].name = newName.trim();
+        } else if (action === 'remove') {
+            shoppingList.splice(idx, 1);
+        }
+        save();
+        renderList();
+    });
+
+    addItemForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = itemInput.value.trim();
+        if (!name) return;
+        shoppingList.push({ name, completed: false });
+        itemInput.value = '';
+        save();
+        renderList();
+    });
+
+    clearCompletedBtn.addEventListener('click', () => {
+        shoppingList = shoppingList.filter(i => !i.completed);
+        save();
+        renderList();
+    });
+
+    markAllBtn.addEventListener('click', () => {
+        const allCompleted = shoppingList.length > 0 && shoppingList.every(i => i.completed);
+        shoppingList.forEach(i => i.completed = !allCompleted);
+        save();
+        renderList();
+    });
+
+    exportBtn.addEventListener('click', () => {
+        const listText = shoppingList.map(item => `${item.completed ? '✓' : '○'} ${item.name}`).join('\n');
+        const blob = new Blob([listText], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'shopping-list.txt';
+        a.click();
+        URL.revokeObjectURL(url);
+    });
+
+    window.addEventListener('storage', (e) => {
+        if (e.key === 'shoppingList') {
+            shoppingList = JSON.parse(e.newValue) || [];
+            renderList();
+        }
+    });
+
+    itemInput.focus();
+    renderList();
+});
+</script>
